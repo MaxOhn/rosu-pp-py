@@ -7,6 +7,7 @@ license = "MIT"
 readme = "README.md"
 repository = "https://github.com/MaxOhn/rosu-pp-py"
 description = "Difficulty and performance calculation for osu!"
+rust-version = "1.90"
 
 [lib]
 name = "rosu_pp_py"
