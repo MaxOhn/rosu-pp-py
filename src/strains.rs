@@ -12,7 +12,7 @@ use crate::mode::PyGameMode;
 type SegmentList = Vec<PyStrainSegment>;
 
 define_class! {
-    #[pyclass(name = "StrainSegment", frozen, skip_from_py_object)]
+    #[pyclass(name = "StrainSegment", frozen)]
     #[derive(Clone)]
     pub struct PyStrainSegment {
         pub start: f64!,

@@ -1,8 +1,3 @@
-#![allow(
-    clippy::clone_on_copy,
-    reason = "caused by pyo3 0.28's from_py_object attribute; fixed in later pyo3 (PyO3/pyo3#6309)"
-)]
-
 use error::ConvertError;
 use performance::PyHitResultPriority;
 use pyo3::prelude::PyModuleMethods;

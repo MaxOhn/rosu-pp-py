@@ -21,7 +21,7 @@ license = { file = "LICENSE" }
 keywords = ["osu", "pp", "stars", "performance", "difficulty"]
 
 [tool.maturin]
-features = ["pyo3/extension-module", "pyo3/generate-import-lib"]
+features = ["pyo3/extension-module"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
