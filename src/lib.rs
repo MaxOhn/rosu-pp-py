@@ -16,7 +16,7 @@ use self::{
     mode::PyGameMode,
     performance::{PyHitResultGenerator, PyPerformance},
     score_state::PyScoreState,
-    strains::PyStrains,
+    strains::{PyStrainSegment, PyStrains},
 };
 
 #[macro_use]
@@ -51,6 +51,7 @@ fn rosu_pp_py(py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PyDifficultyAttributes>()?;
     m.add_class::<PyPerformanceAttributes>()?;
     m.add_class::<PyStrains>()?;
+    m.add_class::<PyStrainSegment>()?;
 
     m.add("ParseError", py.get_type::<ParseError>())?;
     m.add("ArgsError", py.get_type::<ArgsError>())?;

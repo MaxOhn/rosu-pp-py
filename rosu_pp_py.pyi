@@ -837,6 +837,14 @@ class DifficultyAttributes:
         """
 
     @property
+    def reading_difficult_note_count(self) -> float | None:
+        """
+        The number of clickable objects weighted by difficulty.
+
+        Only available for osu!.
+        """
+
+    @property
     def aim_difficult_strain_count(self) -> float | None:
         """
         Weighted sum of aim strains.
@@ -938,7 +946,7 @@ class DifficultyAttributes:
         """
         The difficulty of the reading skill.
 
-        Only available for osu!taiko.
+        Only available for osu! and osu!taiko.
         """
 
     @property
@@ -1112,6 +1120,14 @@ class PerformanceAttributes:
         """
 
     @property
+    def pp_reading(self) -> float | None:
+        """
+        The reading portion of the final pp.
+
+        Only available for osu!.
+        """
+
+    @property
     def pp_accuracy(self) -> float | None:
         """
         The accuracy portion of the final pp.
@@ -1183,6 +1199,31 @@ class PerformanceAttributes:
         Only available if *not* created through gradual calculation.
         """
 
+class StrainSegment:
+    """
+    A single section of a skill's strain timeline.
+
+    Segments of the same skill are ordered by time and do not overlap.
+    The covered time interval is `[start, end)` in ms.
+    """
+    @property
+    def start(self) -> float:
+        """
+        Start time of the segment in ms.
+        """
+
+    @property
+    def end(self) -> float:
+        """
+        End time of the segment in ms.
+        """
+
+    @property
+    def strain(self) -> float:
+        """
+        Strain value of the segment.
+        """
+
 class Strains:
     """
     The result of calculating the strains of a beatmap.
@@ -1196,75 +1237,69 @@ class Strains:
         """
 
     @property
-    def section_length(self) -> float:
+    def aim(self) -> list[StrainSegment] | None:
         """
-        Time inbetween two strains in ms.
-        """
-
-    @property
-    def aim(self) -> list[float] | None:
-        """
-        Strain peaks of the aim skill in osu!
+        Strain segments of the aim skill in osu!
         """
 
     @property
-    def aim_no_sliders(self) -> list[float] | None:
+    def aim_no_sliders(self) -> list[StrainSegment] | None:
         """
-        Strain peaks of the aim skill without sliders in osu!
-        """
-
-    @property
-    def speed(self) -> list[float] | None:
-        """
-        Strain peaks of the speed skill in osu!
+        Strain segments of the aim skill without sliders in osu!
         """
 
     @property
-    def flashlight(self) -> list[float] | None:
+    def speed(self) -> list[StrainSegment] | None:
         """
-        Strain peaks of the flashlight skill in osu!
-        """
-
-    @property
-    def color(self) -> list[float] | None:
-        """
-        Strain peaks of the color skill in osu!taiko.
+        Strain segments of the speed skill in osu!
         """
 
     @property
-    def reading(self) -> list[float] | None:
+    def flashlight(self) -> list[StrainSegment] | None:
         """
-        Strain peaks of the reading skill in osu!taiko.
-        """
-
-    @property
-    def rhythm(self) -> list[float] | None:
-        """
-        Strain peaks of the rhythm skill in osu!taiko.
+        Strain segments of the flashlight skill in osu!
         """
 
     @property
-    def stamina(self) -> list[float] | None:
+    def color(self) -> list[StrainSegment] | None:
         """
-        Strain peaks of the stamina skill in osu!taiko.
-        """
-
-    @property
-    def single_color_stamina(self) -> list[float] | None:
-        """
-        Strain peaks of the single color stamina skill in osu!taiko.
+        Strain segments of the color skill in osu!taiko.
         """
 
     @property
-    def movement(self) -> list[float] | None:
+    def reading(self) -> list[StrainSegment] | None:
         """
-        Strain peaks of the movement skill in osu!catch.
+        Strain segments of the reading skill in osu! and osu!taiko.
         """
 
     @property
-    def strains(self) -> list[float] | None:
+    def rhythm(self) -> list[StrainSegment] | None:
         """
-        Strain peaks of the strain skill in osu!mania.
+        Strain segments of the rhythm skill in osu!taiko.
+        """
+
+    @property
+    def stamina(self) -> list[StrainSegment] | None:
+        """
+        Strain segments of the stamina skill in osu!taiko.
+        """
+
+    @property
+    def single_color_stamina(self) -> list[StrainSegment] | None:
+        """
+        Strain segments of the single color stamina skill in osu!taiko.
+        """
+
+    @property
+    def movement(self) -> list[StrainSegment] | None:
+        """
+        Strain segments of the movement skill in osu!catch.
+        """
+
+    @property
+    def strains(self) -> list[StrainSegment] | None:
+        """
+        Strain segments of the strain skill in osu!mania.
         """
 
 class BeatmapAttributes:

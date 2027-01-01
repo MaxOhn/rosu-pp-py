@@ -124,8 +124,13 @@ class TestStrains:
     def test_strains(self, diff, osu_map):
         strains = diff.strains(osu_map)
         assert strains.mode == rosu.GameMode.Osu
-        assert strains.section_length > 0
         assert strains.aim is not None
+        assert len(strains.aim) > 0
+
+        segment = strains.aim[0]
+        assert isinstance(segment, rosu.StrainSegment)
+        assert segment.end >= segment.start
+        assert segment.strain >= 0
 
 
 class TestErrors:

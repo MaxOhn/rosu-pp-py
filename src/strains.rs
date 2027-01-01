@@ -1,30 +1,54 @@
 use pyo3::pyclass;
 use rosu_pp::{
-    any::Strains, catch::CatchStrains, mania::ManiaStrains, osu::OsuStrains, taiko::TaikoStrains,
+    any::{StrainSegment, Strains},
+    catch::CatchStrains,
+    mania::ManiaStrains,
+    osu::OsuStrains,
+    taiko::TaikoStrains,
 };
 
 use crate::mode::PyGameMode;
 
-type DoubleList = Vec<f64>;
+type SegmentList = Vec<PyStrainSegment>;
+
+define_class! {
+    #[pyclass(name = "StrainSegment", frozen, skip_from_py_object)]
+    #[derive(Clone)]
+    pub struct PyStrainSegment {
+        pub start: f64!,
+        pub end: f64!,
+        pub strain: f64!,
+    }
+}
 
 define_class! {
     #[pyclass(name = "Strains", frozen)]
     #[derive(Default)]
     pub struct PyStrains {
         pub mode: PyGameMode!,
-        pub section_length: f64!,
-        pub aim: DoubleList?,
-        pub aim_no_sliders: DoubleList?,
-        pub speed: DoubleList?,
-        pub flashlight: DoubleList?,
-        pub color: DoubleList?,
-        pub reading: DoubleList?,
-        pub rhythm: DoubleList?,
-        pub stamina: DoubleList?,
-        pub single_color_stamina: DoubleList?,
-        pub movement: DoubleList?,
-        pub strains: DoubleList?,
+        pub aim: SegmentList?,
+        pub aim_no_sliders: SegmentList?,
+        pub speed: SegmentList?,
+        pub flashlight: SegmentList?,
+        pub color: SegmentList?,
+        pub reading: SegmentList?,
+        pub rhythm: SegmentList?,
+        pub stamina: SegmentList?,
+        pub single_color_stamina: SegmentList?,
+        pub movement: SegmentList?,
+        pub strains: SegmentList?,
     }
+}
+
+fn to_segments(segments: Vec<StrainSegment>) -> Vec<PyStrainSegment> {
+    segments
+        .into_iter()
+        .map(|segment| PyStrainSegment {
+            start: segment.start,
+            end: segment.end,
+            strain: segment.strain,
+        })
+        .collect()
 }
 
 impl From<OsuStrains> for PyStrains {
@@ -34,15 +58,16 @@ impl From<OsuStrains> for PyStrains {
             aim_no_sliders,
             speed,
             flashlight,
+            reading,
         } = strains;
 
         Self {
             mode: PyGameMode::Osu,
-            section_length: OsuStrains::SECTION_LEN,
-            aim: Some(aim),
-            aim_no_sliders: Some(aim_no_sliders),
-            speed: Some(speed),
-            flashlight: Some(flashlight),
+            aim: Some(to_segments(aim)),
+            aim_no_sliders: Some(to_segments(aim_no_sliders)),
+            speed: Some(to_segments(speed)),
+            flashlight: Some(to_segments(flashlight)),
+            reading: Some(to_segments(reading)),
             ..Self::default()
         }
     }
@@ -60,12 +85,11 @@ impl From<TaikoStrains> for PyStrains {
 
         Self {
             mode: PyGameMode::Taiko,
-            section_length: TaikoStrains::SECTION_LEN,
-            color: Some(color),
-            reading: Some(reading),
-            rhythm: Some(rhythm),
-            stamina: Some(stamina),
-            single_color_stamina: Some(single_color_stamina),
+            color: Some(to_segments(color)),
+            reading: Some(to_segments(reading)),
+            rhythm: Some(to_segments(rhythm)),
+            stamina: Some(to_segments(stamina)),
+            single_color_stamina: Some(to_segments(single_color_stamina)),
             ..Self::default()
         }
     }
@@ -77,8 +101,7 @@ impl From<CatchStrains> for PyStrains {
 
         Self {
             mode: PyGameMode::Catch,
-            section_length: CatchStrains::SECTION_LEN,
-            movement: Some(movement),
+            movement: Some(to_segments(movement)),
             ..Self::default()
         }
     }
@@ -90,8 +113,7 @@ impl From<ManiaStrains> for PyStrains {
 
         Self {
             mode: PyGameMode::Mania,
-            section_length: ManiaStrains::SECTION_LEN,
-            strains: Some(strains),
+            strains: Some(to_segments(strains)),
             ..Self::default()
         }
     }
