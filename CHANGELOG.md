@@ -1,3 +1,17 @@
+## Unreleased
+
+- Updated rosu-pp to 5.0.0 (the 2026 Q2 PP/SR update).
+  See osu!'s newspost for more info:
+  <https://osu.ppy.sh/home/news/2026-07-03-performance-points-star-rating-updates>
+- New property `DifficultyAttributes.reading_difficult_note_count` (osu!)
+- New property `PerformanceAttributes.pp_reading` (osu!)
+- `DifficultyAttributes.reading` and `Strains.reading` are now also available
+  for osu! (previously osu!taiko only)
+- Bumped pyo3 from 0.28 to 0.30
+- **Breaking**: `Strains`' skill properties are now lists of `StrainSegment`
+  (with `start`/`end`/`strain`) instead of lists of floats, so each strain
+  value carries its time window. Removed `Strains.section_length`.
+
 # v4.0.2 (2026-04-22)
 
 - Fixed a bug causing difficulty settings to not be applied
