@@ -93,6 +93,7 @@ mod tests {
     fn test_copy_clone() {
         let mode = PyGameMode::Taiko;
         let copied = mode;
+        #[expect(clippy::clone_on_copy, reason = "test that Clone works")]
         let cloned = mode.clone();
         assert_eq!(mode, copied);
         assert_eq!(mode, cloned);

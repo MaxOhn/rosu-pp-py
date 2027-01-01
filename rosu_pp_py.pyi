@@ -934,14 +934,6 @@ class DifficultyAttributes:
         """
 
     @property
-    def single_color_stamina(self) -> float | None:
-        """
-        The difficulty of the single color stamina skill.
-
-        Only available for osu!taiko.
-        """
-
-    @property
     def reading(self) -> float | None:
         """
         The difficulty of the reading skill.

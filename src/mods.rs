@@ -120,7 +120,7 @@ impl PyGameMods {
         Err(failed_to_extract_enum(
             obj.py(),
             "PyGameMods",
-            &["Legacy", "Intermode", "GameMods", "GameMods"],
+            &["Legacy", "Intermode", "GameMod", "GameMods"],
             &["int", "str", "GameMod", "List[GameMod | str | int]"],
             &errors,
         ))
