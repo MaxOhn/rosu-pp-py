@@ -128,7 +128,7 @@ dependencies = [
 
 [[package]]
 name = "rosu-pp-py"
-version = "4.0.2"
+version = "5.0.0"
 dependencies = [
  "pyo3",
  "rosu-mods",

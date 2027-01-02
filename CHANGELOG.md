@@ -1,4 +1,4 @@
-## Unreleased
+# v5.0.0 (2027-01-02)
 
 - Updated rosu-pp to 5.0.0 (the 2026 Q2 PP/SR update).
   See osu!'s newspost for more info:
@@ -12,7 +12,7 @@
   (with `start`/`end`/`strain`) instead of lists of floats, so each strain
   value carries its time window. Removed `Strains.section_length`.
 
-# v4.0.2 (2026-04-22)
+## v4.0.2 (2026-04-22)
 
 - Fixed a bug causing difficulty settings to not be applied
 - Added some missing definitions in the pyi stub
